@@ -1,0 +1,152 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[type="date"],
+  input[type="month"] {
+    min-height: 42px;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="month"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    width: 1.35rem;
+    height: 1.35rem;
+    padding: 0.25rem;
+    margin-left: 0.25rem;
+    border-radius: 0.45rem;
+    background-color: rgba(25, 167, 255, 0.12);
+    border: 1px solid rgba(25, 167, 255, 0.25);
+    opacity: 0.92;
+    transition: opacity 150ms ease, background-color 150ms ease, border-color 150ms ease;
+  }
+
+  .dark input[type="date"]::-webkit-calendar-picker-indicator,
+  .dark input[type="month"]::-webkit-calendar-picker-indicator {
+    background-color: rgba(25, 167, 255, 0.18);
+    border-color: rgba(0, 214, 179, 0.35);
+    opacity: 1;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator:hover,
+  input[type="month"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+    background-color: rgba(0, 214, 179, 0.25);
+    border-color: rgba(0, 214, 179, 0.5);
+  }
+}
+
+@keyframes gsFloatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.04);
+  }
+}
+
+@keyframes gsGradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.gs-ambient-canvas {
+  background-color: #f8fafc;
+}
+
+.dark .gs-ambient-canvas {
+  background-color: #080d24;
+  background-image:
+    radial-gradient(ellipse 68% 42% at 88% -6%, rgba(25, 167, 255, 0.16), transparent 65%),
+    radial-gradient(ellipse 52% 38% at 22% 8%, rgba(99, 91, 255, 0.14), transparent 60%),
+    radial-gradient(ellipse 46% 32% at 72% 94%, rgba(0, 214, 179, 0.08), transparent 65%);
+}
+
+.gs-card {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  box-shadow: 0 8px 28px -12px rgba(15, 23, 42, 0.1);
+  backdrop-filter: blur(14px);
+}
+
+.dark .gs-card {
+  background: linear-gradient(155deg, rgba(21, 29, 61, 0.88) 0%, rgba(13, 21, 48, 0.9) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 40px -18px rgba(4, 8, 28, 0.8);
+}
+
+.gs-card-hover {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.gs-card-hover:hover {
+  transform: translateY(-2px);
+}
+
+.dark .gs-card-hover:hover {
+  border-color: rgba(0, 214, 179, 0.28);
+  box-shadow: 0 20px 44px -18px rgba(0, 214, 179, 0.16);
+}
+
+.gs-animated-gradient {
+  background-size: 200% 200%;
+  animation: gsGradientFlow 8s ease infinite;
+}
+
+.gs-float-orb {
+  animation: gsFloatSlow 12s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gs-animated-gradient,
+  .gs-float-orb {
+    animation: none;
+  }
+  .gs-card-hover:hover {
+    transform: none;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+}
