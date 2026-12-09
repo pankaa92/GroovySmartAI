@@ -73,7 +73,7 @@ export function ProfilePage() {
         </p>
       </div>
 
-      <form onSubmit={handleSave} className="gs-card rounded-2xl p-6 space-y-4">
+      <form onSubmit={handleSave} className="gs-card rounded-2xl p-4 sm:p-6 space-y-4">
         <div>
           <label className="block text-xs font-medium text-slate-600 dark:text-[#9AA9C8] mb-1">
             Full Name

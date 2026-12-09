@@ -92,7 +92,7 @@ export function SecurityPage() {
       </div>
 
       {/* Privacy Guarantee Card */}
-      <div className="gs-card rounded-2xl p-6 space-y-3 bg-gradient-to-br from-emerald-50/50 via-white to-sky-50/40 dark:from-[#0C2B3B]/80 dark:via-[#151D3D]/95 dark:to-[#0E2246]/90 border-emerald-200/70 dark:border-[#00D6B3]/25">
+      <div className="gs-card rounded-2xl p-4 sm:p-6 space-y-3 bg-gradient-to-br from-emerald-50/50 via-white to-sky-50/40 dark:from-[#0C2B3B]/80 dark:via-[#151D3D]/95 dark:to-[#0E2246]/90 border-emerald-200/70 dark:border-[#00D6B3]/25">
         <div className="flex items-center gap-2 text-emerald-700 dark:text-[#00D6B3] font-display font-bold text-sm">
           <ShieldCheck className="h-5 w-5" />
           <span>GroovySmart AI Free-First &amp; Zero-Credential Guarantee</span>
@@ -107,7 +107,7 @@ export function SecurityPage() {
 
       {/* Actions */}
       <div className="gs-card rounded-2xl divide-y divide-slate-200/70 dark:divide-white/10">
-        <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <p className="font-display text-sm font-bold text-slate-900 dark:text-[#F5F7FF]">
               Change / Reset Password
@@ -119,14 +119,14 @@ export function SecurityPage() {
           <button
             type="button"
             onClick={handlePasswordReset}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-white/10 px-4 py-2 text-xs font-semibold text-slate-700 dark:text-[#F5F7FF] hover:bg-slate-50 dark:hover:bg-white/5 shrink-0"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-white/10 px-4 py-2 text-xs font-semibold text-slate-700 dark:text-[#F5F7FF] hover:bg-slate-50 dark:hover:bg-white/5 shrink-0 self-start sm:self-auto"
           >
             <KeyRound className="h-4 w-4 text-[#19A7FF]" />
             Send Reset Email
           </button>
         </div>
 
-        <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <p className="font-display text-sm font-bold text-slate-900 dark:text-[#F5F7FF]">
               Export Personal Data
@@ -135,7 +135,7 @@ export function SecurityPage() {
               Download all accounts, transactions, budgets, goals, and bills in JSON or CSV.
             </p>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={handleExportCsv}
@@ -155,7 +155,7 @@ export function SecurityPage() {
           </div>
         </div>
 
-        <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <p className="font-display text-sm font-bold text-slate-900 dark:text-[#F5F7FF]">Sign Out</p>
             <p className="text-xs text-slate-500 dark:text-[#9AA9C8]">
@@ -169,14 +169,14 @@ export function SecurityPage() {
               else await logout();
               navigate('/');
             }}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-white/10 px-4 py-2 text-xs font-semibold text-slate-700 dark:text-[#F5F7FF] hover:bg-slate-50 dark:hover:bg-white/5 shrink-0"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-white/10 px-4 py-2 text-xs font-semibold text-slate-700 dark:text-[#F5F7FF] hover:bg-slate-50 dark:hover:bg-white/5 shrink-0 self-start sm:self-auto"
           >
             <LogOut className="h-4 w-4" />
             Log Out
           </button>
         </div>
 
-        <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <p className="font-display text-sm font-bold text-rose-600 dark:text-[#FF5D83]">
               Delete Account &amp; All Financial Data
@@ -188,7 +188,7 @@ export function SecurityPage() {
           <button
             type="button"
             onClick={() => setDeleteDialogOpen(true)}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#FF5D83] px-4 py-2 text-xs font-semibold text-white hover:opacity-90 shrink-0"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#FF5D83] px-4 py-2 text-xs font-semibold text-white hover:opacity-90 shrink-0 self-start sm:self-auto"
           >
             <Trash2 className="h-4 w-4" />
             Delete Account

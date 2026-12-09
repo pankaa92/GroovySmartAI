@@ -86,7 +86,7 @@ export function LandingPage() {
 
       {/* 3-Zone Top Bar Contract */}
       <header className="sticky top-0 z-40 border-b border-slate-200 dark:border-white/[0.08] bg-white/90 dark:bg-[#080D24]/80 backdrop-blur-xl">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-8">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4 md:gap-8">
           <Link to="/" className="whitespace-nowrap shrink-0">
             <BrandMark />
           </Link>
@@ -106,7 +106,19 @@ export function LandingPage() {
             </a>
           </nav>
 
-          <div className="flex items-center gap-4 shrink-0">
+          {/* Mobile Header Actions: Install + Login (before login) or Install + Dashboard (after login) */}
+          <div className="flex md:hidden items-center gap-2 shrink-0">
+            <PWAInstallButton variant="header-mobile" />
+            <Link
+              to={user ? '/app/dashboard' : '/login'}
+              className="rounded-xl bg-gradient-to-r from-[#00D6B3] to-[#19A7FF] px-3 py-1.5 text-xs font-semibold text-[#080D24] shadow-[0_0_16px_rgba(0,214,179,0.28)] hover:opacity-95 transition-opacity whitespace-nowrap shrink-0 min-h-[36px] inline-flex items-center"
+            >
+              {user ? 'Dashboard' : 'Login'}
+            </Link>
+          </div>
+
+          {/* Desktop Header Actions — preserved unchanged */}
+          <div className="hidden md:flex items-center gap-4 shrink-0">
             <Link
               to={user ? '/app/dashboard' : '/login'}
               className="text-sm font-medium text-slate-700 dark:text-[#9AA9C8] hover:text-blue-600 dark:hover:text-[#00D6B3] transition-colors whitespace-nowrap shrink-0"
@@ -124,7 +136,7 @@ export function LandingPage() {
       </header>
 
       {/* Hero Section */}
-      <section className="relative z-10 max-w-7xl mx-auto px-6 pt-14 pb-20 lg:pt-20 lg:pb-24">
+      <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-16 lg:pt-20 lg:pb-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
           <div className="lg:col-span-6 flex flex-col justify-center">
             <p className="text-xs font-semibold tracking-wide text-blue-600 dark:text-[#00D6B3] mb-3">
@@ -145,29 +157,29 @@ export function LandingPage() {
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
-                to="/register"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#00D6B3] to-[#19A7FF] px-6 py-3 text-sm font-bold text-[#080D24] shadow-[0_0_28px_rgba(0,214,179,0.32)] hover:opacity-95 transition-opacity"
+                to={user ? '/app/dashboard' : '/register'}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00D6B3] to-[#19A7FF] px-5 sm:px-6 py-3 text-sm font-bold text-[#080D24] shadow-[0_0_28px_rgba(0,214,179,0.32)] hover:opacity-95 transition-opacity"
               >
-                <span>Get Started Free</span>
+                <span>{user ? 'Open Dashboard' : 'Get Started Free'}</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/login"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-[#151D3D]/80 px-5 py-3 text-sm font-semibold text-slate-800 dark:text-[#F5F7FF] hover:border-[#19A7FF]/50 transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-[#151D3D]/80 px-5 py-3 text-sm font-semibold text-slate-800 dark:text-[#F5F7FF] hover:border-[#19A7FF]/50 transition-colors"
               >
                 Login
               </Link>
               <button
                 type="button"
                 onClick={handleTryDemo}
-                className="inline-flex items-center gap-2 rounded-xl border border-purple-200 dark:border-[#635BFF]/40 bg-purple-50 dark:bg-[#635BFF]/15 px-4 py-3 text-sm font-semibold text-purple-700 dark:text-[#A78BFA] hover:bg-purple-100 dark:hover:bg-[#635BFF]/25 transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-purple-200 dark:border-[#635BFF]/40 bg-purple-50 dark:bg-[#635BFF]/15 px-4 py-3 text-sm font-semibold text-purple-700 dark:text-[#A78BFA] hover:bg-purple-100 dark:hover:bg-[#635BFF]/25 transition-colors"
               >
                 Explore Interactive Demo
               </button>
               <PWAInstallButton variant="hero" />
             </div>
 
-            <div className="mt-9 pt-6 border-t border-slate-200 dark:border-white/[0.08] grid grid-cols-3 gap-6 max-w-lg">
+            <div className="mt-9 pt-6 border-t border-slate-200 dark:border-white/[0.08] grid grid-cols-1 min-[400px]:grid-cols-3 gap-4 sm:gap-6 max-w-lg">
               <div>
                 <p className="font-mono text-lg font-bold text-slate-900 dark:text-[#00D6B3] tabular-nums">100%</p>
                 <p className="text-xs text-slate-500 dark:text-[#9AA9C8]">Browser-local OCR & CSV</p>
@@ -184,7 +196,7 @@ export function LandingPage() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="h-full min-h-[340px] rounded-2xl overflow-hidden border border-slate-200 dark:border-[#19A7FF]/30 bg-[#0D1530] shadow-[0_24px_60px_-20px_rgba(25,167,255,0.28)] relative group">
+            <div className="h-full min-h-[240px] sm:min-h-[340px] rounded-2xl overflow-hidden border border-slate-200 dark:border-[#19A7FF]/30 bg-[#0D1530] shadow-[0_24px_60px_-20px_rgba(25,167,255,0.28)] relative group">
               <img
                 src="/assets/aistudio/FinSmart_AI_Finance_Dashboard_a4813f1f.png"
                 alt="GroovySmart AI Midnight Emerald interactive personal finance dashboard"
@@ -209,17 +221,17 @@ export function LandingPage() {
       </section>
 
       {/* Interactive Previews: Dashboard, Budget Management, Financial Analytics */}
-      <section id="preview" className="relative z-10 border-y border-slate-200 dark:border-white/[0.07] bg-white/70 dark:bg-[#0D1530]/60 backdrop-blur-md py-20">
-        <div className="max-w-7xl mx-auto px-6">
+      <section id="preview" className="relative z-10 border-y border-slate-200 dark:border-white/[0.07] bg-white/70 dark:bg-[#0D1530]/60 backdrop-blur-md py-14 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
               <p className="text-xs font-semibold text-blue-600 dark:text-[#19A7FF] mb-2">Interactive Product Preview</p>
-              <h2 className="font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-[#F5F7FF]">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-[#F5F7FF]">
                 Clarity across every rupee and account
               </h2>
             </div>
 
-            <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-[#080D24] border border-slate-200 dark:border-white/[0.08] self-start">
+            <div className="flex flex-wrap sm:inline-flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-[#080D24] border border-slate-200 dark:border-white/[0.08] self-start max-w-full">
               {(
                 [
                   { id: 'dashboard', label: 'Dashboard Preview' },
@@ -231,7 +243,7 @@ export function LandingPage() {
                   key={tab.id}
                   type="button"
                   onClick={() => setPreviewTab(tab.id)}
-                  className={`px-3.5 py-2 text-xs font-semibold rounded-lg transition-all whitespace-nowrap ${
+                  className={`px-3 sm:px-3.5 py-2 text-xs font-semibold rounded-lg transition-all whitespace-nowrap ${
                     previewTab === tab.id
                       ? 'bg-gradient-to-r from-[#19A7FF] to-[#635BFF] text-white shadow-[0_0_18px_rgba(25,167,255,0.3)]'
                       : 'text-slate-600 dark:text-[#9AA9C8] hover:text-slate-900 dark:hover:text-[#F5F7FF]'
@@ -243,10 +255,10 @@ export function LandingPage() {
             </div>
           </div>
 
-          <div className="gs-card p-6 lg:p-8">
+          <div className="gs-card p-4 sm:p-6 lg:p-8">
             {previewTab === 'dashboard' && (
               <div className="space-y-6">
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                   {[
                     {
                       label: 'Total Balance',
@@ -404,16 +416,16 @@ export function LandingPage() {
       </section>
 
       {/* Bento Capabilities */}
-      <section id="features" className="relative z-10 max-w-7xl mx-auto px-6 py-20">
-        <div className="max-w-2xl mb-12">
+      <section id="features" className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+        <div className="max-w-2xl mb-10 sm:mb-12">
           <p className="text-xs font-semibold text-purple-700 dark:text-[#A78BFA] mb-2">Core Capabilities</p>
-          <h2 className="font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-[#F5F7FF]">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-[#F5F7FF]">
             Built for real personal accounting, not vanity charts
           </h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="md:col-span-2 gs-card gs-card-hover p-7 flex flex-col justify-between">
+          <div className="md:col-span-2 gs-card gs-card-hover p-5 sm:p-7 flex flex-col justify-between">
             <div>
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#19A7FF]/15 text-[#19A7FF] border border-[#19A7FF]/30 mb-4">
                 <Wallet className="h-5 w-5" />
@@ -425,7 +437,7 @@ export function LandingPage() {
                 Track Savings, Current, Cash, Credit Cards, Digital Wallets, Investments, and Loans in integer minor units. Transfers never inflate income or expenses, refunds reduce net spend accurately, and loan repayments track principal vs interest separately.
               </p>
             </div>
-            <div className="mt-6 pt-4 border-t border-slate-100 dark:border-white/[0.08] flex flex-wrap gap-6 text-xs text-slate-500 dark:text-[#9AA9C8]">
+            <div className="mt-6 pt-4 border-t border-slate-100 dark:border-white/[0.08] flex flex-wrap gap-3 sm:gap-6 text-xs text-slate-500 dark:text-[#9AA9C8]">
               <span>Atomic Firestore Transactions</span>
               <span>·</span>
               <span>Safe Archive & Account Migration</span>
@@ -434,7 +446,7 @@ export function LandingPage() {
             </div>
           </div>
 
-          <div className="gs-card gs-card-hover p-7">
+          <div className="gs-card gs-card-hover p-5 sm:p-7">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#00D6B3]/15 text-[#00D6B3] border border-[#00D6B3]/30 mb-4">
               <ScanLine className="h-5 w-5" />
             </div>
@@ -444,7 +456,7 @@ export function LandingPage() {
             </p>
           </div>
 
-          <div className="gs-card gs-card-hover p-7">
+          <div className="gs-card gs-card-hover p-5 sm:p-7">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#19A7FF]/15 text-[#19A7FF] border border-[#19A7FF]/30 mb-4">
               <FileSpreadsheet className="h-5 w-5" />
             </div>
@@ -454,7 +466,7 @@ export function LandingPage() {
             </p>
           </div>
 
-          <div className="md:col-span-2 gs-card gs-card-hover p-7 border-purple-200 dark:border-[#635BFF]/35">
+          <div className="md:col-span-2 gs-card gs-card-hover p-5 sm:p-7 border-purple-200 dark:border-[#635BFF]/35">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
               <div>
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#635BFF]/20 text-[#A78BFA] border border-[#635BFF]/40 mb-4">
@@ -480,8 +492,8 @@ export function LandingPage() {
       </section>
 
       {/* Privacy & Security Section */}
-      <section id="security" className="relative z-10 border-t border-slate-200 dark:border-white/[0.07] bg-[#0D1530] text-[#F5F7FF] py-20">
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <section id="security" className="relative z-10 border-t border-slate-200 dark:border-white/[0.07] bg-[#0D1530] text-[#F5F7FF] py-14 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
           <div className="lg:col-span-5">
             <div className="rounded-2xl overflow-hidden border border-white/10 shadow-[0_20px_50px_-18px_rgba(99,91,255,0.35)]">
               <img
@@ -497,7 +509,7 @@ export function LandingPage() {
               <ShieldCheck className="h-4 w-4" />
               <span>Privacy & Zero-Trust Architecture</span>
             </div>
-            <h2 className="font-display text-3xl font-bold tracking-tight text-[#F5F7FF]">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#F5F7FF]">
               Your ledger belongs strictly to your Firebase UID
             </h2>
             <p className="text-sm lg:text-base text-[#9AA9C8] leading-relaxed">
@@ -524,8 +536,8 @@ export function LandingPage() {
       </section>
 
       {/* FAQ Section */}
-      <section id="faq" className="relative z-10 max-w-4xl mx-auto px-6 py-20">
-        <h2 className="font-display text-3xl font-bold tracking-tight text-center mb-10">
+      <section id="faq" className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+        <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-center mb-8 sm:mb-10">
           Frequently Asked Questions
         </h2>
         <div className="divide-y divide-slate-200 dark:divide-white/[0.08] border-y border-slate-200 dark:border-white/[0.08]">
@@ -534,7 +546,7 @@ export function LandingPage() {
               <button
                 type="button"
                 onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                className="w-full flex items-center justify-between gap-4 text-left font-display font-semibold text-base text-slate-900 dark:text-[#F5F7FF]"
+                className="w-full flex items-center justify-between gap-4 text-left font-display font-semibold text-sm sm:text-base text-slate-900 dark:text-[#F5F7FF]"
               >
                 <span>{item.q}</span>
                 <ChevronDown
@@ -554,14 +566,14 @@ export function LandingPage() {
       </section>
 
       {/* Quiet Footer */}
-      <footer className="relative z-10 border-t border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080D24] py-10">
-        <div className="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-[#9AA9C8]">
-          <div className="flex items-center gap-4">
+      <footer className="relative z-10 border-t border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#080D24] py-8 sm:py-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-[#9AA9C8]">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-4">
             <BrandMark />
-            <span>·</span>
+            <span className="hidden sm:inline">·</span>
             <span>Free-first personal finance management</span>
           </div>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-4 sm:gap-6">
             <button
               type="button"
               onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}

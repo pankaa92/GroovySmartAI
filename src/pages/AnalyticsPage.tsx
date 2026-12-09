@@ -63,7 +63,7 @@ function AnalyticsTooltip({
 }
 
 const selectCls =
-  'rounded-xl border border-slate-300 dark:border-white/10 bg-white dark:bg-[#0D1530] px-3 py-2 text-xs font-medium text-slate-900 dark:text-[#F5F7FF] focus:outline-none focus:ring-2 focus:ring-[#19A7FF]/40';
+  'max-w-full min-w-0 flex-1 sm:flex-initial rounded-xl border border-slate-300 dark:border-white/10 bg-white dark:bg-[#0D1530] px-3 py-2 text-xs font-medium text-slate-900 dark:text-[#F5F7FF] focus:outline-none focus:ring-2 focus:ring-[#19A7FF]/40';
 
 export function AnalyticsPage() {
   const { accounts, categories, transactions, budgets, savingsGoals, recurringPayments, profile } =
@@ -221,7 +221,7 @@ export function AnalyticsPage() {
 
       {/* Period Comparison KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="gs-card gs-card-hover rounded-2xl p-5">
+        <div className="gs-card gs-card-hover rounded-2xl p-4 sm:p-5 min-w-0">
           <p className="text-xs text-slate-500 dark:text-[#9AA9C8]">Savings Rate ({bounds.label})</p>
           <p className="mt-1.5 font-mono text-2xl font-bold text-emerald-600 dark:text-[#00D6B3] tabular-nums">
             {summary.savingsRatePercent}%
@@ -231,7 +231,7 @@ export function AnalyticsPage() {
           </p>
         </div>
 
-        <div className="gs-card gs-card-hover rounded-2xl p-5">
+        <div className="gs-card gs-card-hover rounded-2xl p-4 sm:p-5 min-w-0">
           <p className="text-xs text-slate-500 dark:text-[#9AA9C8]">This Month vs Last Month Spend</p>
           <p
             className={`mt-1.5 font-mono text-2xl font-bold tabular-nums ${
@@ -248,7 +248,7 @@ export function AnalyticsPage() {
           </p>
         </div>
 
-        <div className="gs-card gs-card-hover rounded-2xl p-5">
+        <div className="gs-card gs-card-hover rounded-2xl p-4 sm:p-5 min-w-0">
           <p className="text-xs text-slate-500 dark:text-[#9AA9C8]">Monthly Recurring Commitment</p>
           <p className="mt-1.5 font-mono text-2xl font-bold text-[#19A7FF] tabular-nums">
             {formatMoney(monthlyRecurringMinor, currency, numFmt)}
@@ -258,7 +258,7 @@ export function AnalyticsPage() {
           </p>
         </div>
 
-        <div className="gs-card gs-card-hover rounded-2xl p-5">
+        <div className="gs-card gs-card-hover rounded-2xl p-4 sm:p-5 min-w-0">
           <p className="text-xs text-slate-500 dark:text-[#9AA9C8]">Investments &amp; Loan Principal</p>
           <p className="mt-1.5 font-mono text-2xl font-bold text-[#635BFF] dark:text-[#A78BFA] tabular-nums">
             {formatMoney(summary.investmentsMinor + summary.loanPrincipalMinor, currency, numFmt)}
@@ -275,7 +275,7 @@ export function AnalyticsPage() {
         />
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="gs-card rounded-2xl p-5 sm:p-6">
+          <div className="gs-card rounded-2xl p-4 sm:p-6 min-w-0">
             <h3 className="font-display text-sm font-bold text-slate-900 dark:text-[#F5F7FF] mb-4">
               Cash Flow &amp; Net Savings
             </h3>
@@ -303,7 +303,7 @@ export function AnalyticsPage() {
             </div>
           </div>
 
-          <div className="gs-card rounded-2xl p-5 sm:p-6">
+          <div className="gs-card rounded-2xl p-4 sm:p-6 min-w-0">
             <h3 className="font-display text-sm font-bold text-slate-900 dark:text-[#F5F7FF] mb-4">
               Monthly Income vs Expense Trend
             </h3>
@@ -321,7 +321,7 @@ export function AnalyticsPage() {
             </div>
           </div>
 
-          <div className="gs-card rounded-2xl p-5 sm:p-6">
+          <div className="gs-card rounded-2xl p-4 sm:p-6 min-w-0">
             <h3 className="font-display text-sm font-bold text-slate-900 dark:text-[#F5F7FF] mb-4">
               Category Spending Distribution
             </h3>
@@ -353,7 +353,7 @@ export function AnalyticsPage() {
             )}
           </div>
 
-          <div className="gs-card rounded-2xl p-5 sm:p-6">
+          <div className="gs-card rounded-2xl p-4 sm:p-6 min-w-0">
             <h3 className="font-display text-sm font-bold text-slate-900 dark:text-[#F5F7FF] mb-4">
               Account Balance Analysis
             </h3>
@@ -385,7 +385,7 @@ export function AnalyticsPage() {
       )}
 
       {budgetPerf.length > 0 && (
-        <div className="gs-card rounded-2xl p-5 sm:p-6">
+        <div className="gs-card rounded-2xl p-4 sm:p-6 min-w-0">
           <h3 className="font-display text-sm font-bold text-slate-900 dark:text-[#F5F7FF] mb-4">
             Budget Performance Comparison
           </h3>

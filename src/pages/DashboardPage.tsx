@@ -307,8 +307,8 @@ export function DashboardPage() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          <div className="flex flex-wrap items-center gap-1 rounded-xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-[#0D1530]/90 p-1 backdrop-blur-md">
+        <div className="flex flex-wrap items-center gap-2.5 w-full xl:w-auto">
+          <div className="w-full sm:w-auto flex flex-wrap items-center gap-1 rounded-xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-[#0D1530]/90 p-1 backdrop-blur-md">
             {PRESETS.map((p) => (
               <button
                 key={p.id}
@@ -363,7 +363,7 @@ export function DashboardPage() {
           return (
             <div
               key={card.id}
-              className={`rounded-2xl border p-5 gs-card-hover relative overflow-hidden ${card.cardSurface}`}
+              className={`min-w-0 rounded-2xl border p-4 sm:p-5 gs-card-hover relative overflow-hidden ${card.cardSurface}`}
             >
               <div className="flex items-start gap-3.5">
                 <div className={`h-11 w-11 rounded-xl flex items-center justify-center shrink-0 ${card.iconTile}`}>
@@ -387,7 +387,7 @@ export function DashboardPage() {
 
       {/* Net Cash Flow, Unallocated Savings & Net Worth Glass Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <div className="gs-card rounded-2xl px-5 py-4 flex items-center justify-between gap-4">
+        <div className="min-w-0 gs-card rounded-2xl px-4 sm:px-5 py-4 flex items-center justify-between gap-3 sm:gap-4">
           <div className="min-w-0">
             <p className="text-xs font-medium text-slate-500 dark:text-[#9AA9C8]">Monthly Cash Flow</p>
             <p
@@ -405,7 +405,7 @@ export function DashboardPage() {
           </span>
         </div>
 
-        <div className="gs-card rounded-2xl px-5 py-4 flex items-center justify-between gap-4">
+        <div className="min-w-0 gs-card rounded-2xl px-4 sm:px-5 py-4 flex items-center justify-between gap-3 sm:gap-4">
           <div className="min-w-0">
             <p className="text-xs font-medium text-slate-500 dark:text-[#9AA9C8]">Unallocated Savings</p>
             <p className="mt-1 font-mono text-xl font-bold text-emerald-600 dark:text-[#00D6B3] tabular-nums truncate">
@@ -419,7 +419,7 @@ export function DashboardPage() {
           </span>
         </div>
 
-        <div className="gs-card rounded-2xl px-5 py-4 flex items-center justify-between gap-4">
+        <div className="min-w-0 gs-card rounded-2xl px-4 sm:px-5 py-4 flex items-center justify-between gap-3 sm:gap-4">
           <div className="min-w-0">
             <p className="text-xs font-medium text-slate-500 dark:text-[#9AA9C8]">Net Worth</p>
             <p className="mt-1 font-mono text-xl font-bold text-slate-900 dark:text-[#F5F7FF] tabular-nums truncate">
@@ -433,7 +433,7 @@ export function DashboardPage() {
           </span>
         </div>
 
-        <div className="gs-card rounded-2xl px-5 py-4 flex items-center justify-between gap-4">
+        <div className="min-w-0 gs-card rounded-2xl px-4 sm:px-5 py-4 flex items-center justify-between gap-3 sm:gap-4">
           <div className="min-w-0">
             <p className="text-xs font-medium text-slate-500 dark:text-[#9AA9C8]">Investments &amp; Debt Repaid</p>
             <p className="mt-1 font-mono text-xl font-bold text-slate-900 dark:text-[#F5F7FF] tabular-nums truncate">
@@ -462,7 +462,7 @@ export function DashboardPage() {
         <>
           {/* Primary Charts Row: Income vs Expenses + Spending by Category */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-7 gs-card rounded-2xl p-5 sm:p-6">
+            <div className="lg:col-span-7 min-w-0 gs-card rounded-2xl p-4 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
                 <div className="flex items-center gap-2.5">
                   <div className="h-9 w-9 rounded-xl bg-[#19A7FF]/15 text-[#19A7FF] flex items-center justify-center">
@@ -519,7 +519,7 @@ export function DashboardPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 gs-card rounded-2xl p-5 sm:p-6">
+            <div className="lg:col-span-5 min-w-0 gs-card rounded-2xl p-4 sm:p-6">
               <div className="flex items-center gap-2.5 mb-4">
                 <div className="h-9 w-9 rounded-xl bg-[#635BFF]/15 text-[#635BFF] dark:text-[#A78BFA] flex items-center justify-center">
                   <Landmark className="h-4 w-4" />
@@ -592,7 +592,7 @@ export function DashboardPage() {
 
           {/* Secondary Charts Row */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div className="gs-card rounded-2xl p-5">
+            <div className="min-w-0 gs-card rounded-2xl p-4 sm:p-5">
               <div className="flex items-center justify-between mb-3">
                 <h2 className="font-display text-sm font-bold text-slate-900 dark:text-[#F5F7FF]">
                   Monthly Spending Trend
@@ -625,7 +625,7 @@ export function DashboardPage() {
               </div>
             </div>
 
-            <div className="gs-card rounded-2xl p-5">
+            <div className="min-w-0 gs-card rounded-2xl p-4 sm:p-5">
               <div className="flex items-center justify-between mb-3">
                 <h2 className="font-display text-sm font-bold text-slate-900 dark:text-[#F5F7FF]">
                   Savings &amp; Investment Growth
@@ -658,7 +658,7 @@ export function DashboardPage() {
               </div>
             </div>
 
-            <div className="gs-card rounded-2xl p-5">
+            <div className="min-w-0 gs-card rounded-2xl p-4 sm:p-5">
               <div className="flex items-center justify-between mb-3">
                 <h2 className="font-display text-sm font-bold text-slate-900 dark:text-[#F5F7FF]">
                   Budget Usage
@@ -849,7 +849,7 @@ export function DashboardPage() {
 
       {/* Bottom Row: Recent Transactions + Active Budgets & Period Summary */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7 gs-card rounded-2xl p-5 sm:p-6">
+        <div className="lg:col-span-7 min-w-0 gs-card rounded-2xl p-4 sm:p-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-display text-base font-bold text-slate-900 dark:text-[#F5F7FF]">
               Recent Transactions

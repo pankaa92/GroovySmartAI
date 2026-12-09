@@ -61,7 +61,7 @@ export function AssistantPage() {
   return (
     <div className="space-y-6 max-w-4xl">
       {/* Neon Violet Identity Header */}
-      <div className="gs-card rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-violet-50 via-white to-indigo-50/60 dark:from-[#21184F]/95 dark:via-[#151D3D]/95 dark:to-[#13173D]/95 border-[#635BFF]/25">
+      <div className="gs-card rounded-2xl p-4 sm:p-6 bg-gradient-to-br from-violet-50 via-white to-indigo-50/60 dark:from-[#21184F]/95 dark:via-[#151D3D]/95 dark:to-[#13173D]/95 border-[#635BFF]/25 min-w-0">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
             <div className="h-11 w-11 rounded-xl bg-gradient-to-br from-[#635BFF] to-[#A78BFA] text-white flex items-center justify-center shadow-lg shadow-[#635BFF]/30 shrink-0">
@@ -91,7 +91,7 @@ export function AssistantPage() {
       </div>
 
       {/* Suggested Questions */}
-      <div className="gs-card rounded-2xl p-5">
+      <div className="gs-card rounded-2xl p-4 sm:p-5 min-w-0">
         <p className="text-xs font-semibold text-slate-600 dark:text-[#9AA9C8] mb-3">
           Try asking one of these questions:
         </p>
@@ -112,7 +112,7 @@ export function AssistantPage() {
       {/* Conversation Feed */}
       <div className="space-y-4">
         {turns.length === 0 ? (
-          <div className="gs-card rounded-2xl border border-dashed border-[#635BFF]/30 p-10 text-center">
+          <div className="gs-card rounded-2xl border border-dashed border-[#635BFF]/30 p-6 sm:p-10 text-center">
             <div className="mx-auto mb-3 h-12 w-12 rounded-2xl bg-[#635BFF]/15 text-[#635BFF] dark:text-[#A78BFA] flex items-center justify-center">
               <Bot className="h-6 w-6" />
             </div>
@@ -131,7 +131,7 @@ export function AssistantPage() {
                   {t.question}
                 </div>
               </div>
-              <div className="gs-card rounded-2xl border-[#635BFF]/25 p-5 space-y-3">
+              <div className="gs-card rounded-2xl border-[#635BFF]/25 p-4 sm:p-5 space-y-3 min-w-0">
                 <div className="flex items-start gap-3">
                   <div className="h-8 w-8 rounded-lg bg-[#635BFF]/15 text-[#635BFF] dark:text-[#A78BFA] flex items-center justify-center shrink-0 mt-0.5">
                     <Sparkles className="h-4 w-4" />
@@ -171,19 +171,19 @@ export function AssistantPage() {
           e.preventDefault();
           void askQuestion(input);
         }}
-        className="flex gap-2.5"
+        className="flex gap-2 sm:gap-2.5 min-w-0"
       >
         <input
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Ask about spending, budgets, bills, savings..."
-          className="flex-1 rounded-xl border border-slate-300 dark:border-white/10 bg-white dark:bg-[#0D1530] px-4 py-3 text-sm text-slate-900 dark:text-[#F5F7FF] placeholder:text-slate-400 dark:placeholder:text-[#9AA9C8]/60 focus:outline-none focus:ring-2 focus:ring-[#635BFF]/50 focus:border-[#635BFF]"
+          className="flex-1 min-w-0 rounded-xl border border-slate-300 dark:border-white/10 bg-white dark:bg-[#0D1530] px-3 sm:px-4 py-3 text-sm text-slate-900 dark:text-[#F5F7FF] placeholder:text-slate-400 dark:placeholder:text-[#9AA9C8]/60 focus:outline-none focus:ring-2 focus:ring-[#635BFF]/50 focus:border-[#635BFF]"
         />
         <button
           type="submit"
           disabled={busy || !input.trim()}
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#635BFF] to-[#8B5CF6] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-[#635BFF]/25 hover:opacity-95 disabled:opacity-50 transition-opacity shrink-0"
+          className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl bg-gradient-to-r from-[#635BFF] to-[#8B5CF6] px-3.5 sm:px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-[#635BFF]/25 hover:opacity-95 disabled:opacity-50 transition-opacity shrink-0"
         >
           <Send className="h-4 w-4" />
           <span>Ask</span>

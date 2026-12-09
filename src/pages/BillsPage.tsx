@@ -201,7 +201,7 @@ export function BillsPage() {
       </div>
 
       {/* Filter Tabs */}
-      <div className="inline-flex flex-wrap gap-1 rounded-xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-[#0D1530]/90 p-1">
+      <div className="inline-flex flex-wrap max-w-full gap-1 rounded-xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-[#0D1530]/90 p-1">
         {(['all', 'upcoming', 'overdue', 'paid'] as const).map((tab) => (
           <button
             key={tab}
@@ -233,12 +233,12 @@ export function BillsPage() {
             return (
               <div
                 key={bill.id}
-                className="gs-card gs-card-hover rounded-2xl p-5 flex flex-col justify-between gap-4"
+                className="gs-card gs-card-hover rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 min-w-0"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <h3 className="font-display text-sm font-bold text-slate-900 dark:text-[#F5F7FF]">
+                    <div className="min-w-0">
+                      <h3 className="font-display text-sm font-bold text-slate-900 dark:text-[#F5F7FF] truncate">
                         {bill.name}
                       </h3>
                       <p className="text-xs text-slate-500 dark:text-[#9AA9C8] capitalize">

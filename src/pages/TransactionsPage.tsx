@@ -285,7 +285,82 @@ export function TransactionsPage() {
         />
       ) : (
         <div className="gs-card rounded-2xl overflow-hidden">
-          <div className="overflow-x-auto">
+          {/* Mobile Card List */}
+          <div className="md:hidden divide-y divide-slate-200/70 dark:divide-white/5">
+            {filtered.map((tx) => {
+              const cat = catMap.get(tx.categoryId);
+              const acc = accMap.get(tx.accountId);
+              const toAcc = tx.toAccountId ? accMap.get(tx.toAccountId) : undefined;
+              const isPlus = tx.type === 'income' || tx.type === 'refund';
+              return (
+                <div key={tx.id} className="p-4 space-y-2">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-slate-900 dark:text-[#F5F7FF] truncate">
+                        {tx.title}
+                      </p>
+                      <p className="text-[11px] text-slate-500 dark:text-[#9AA9C8] capitalize truncate">
+                        {formatDateDisplay(tx.transactionDate, dateFmt)} · {cat?.name || tx.categoryId}
+                      </p>
+                    </div>
+                    <span
+                      className={`font-mono text-sm font-bold tabular-nums shrink-0 ${
+                        tx.type === 'transfer'
+                          ? 'text-slate-600 dark:text-[#9AA9C8]'
+                          : isPlus
+                            ? 'text-emerald-600 dark:text-[#00D6B3]'
+                            : 'text-rose-600 dark:text-[#FF5D83]'
+                      }`}
+                    >
+                      {tx.type === 'transfer' ? '⇄ ' : isPlus ? '+' : '-'}
+                      {formatMoney(tx.amountMinor, tx.currency, numFmt)}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-[#9AA9C8]">
+                    <span className="truncate">
+                      {acc?.name || tx.accountId}
+                      {toAcc ? ` → ${toAcc.name}` : ''}
+                      {' · '}
+                      <span className="capitalize">{tx.paymentMethod.replace('_', ' ')}</span>
+                    </span>
+                    <div className="inline-flex items-center gap-1 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => setViewingTx(tx)}
+                        aria-label="View details"
+                        className="p-2 rounded-lg text-slate-500 dark:text-[#9AA9C8] hover:bg-slate-100 dark:hover:bg-white/10"
+                      >
+                        <Eye className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditingTx(tx);
+                          setOcrPrefill(null);
+                          setModalOpen(true);
+                        }}
+                        aria-label="Edit transaction"
+                        className="p-2 rounded-lg text-slate-500 dark:text-[#9AA9C8] hover:bg-slate-100 dark:hover:bg-white/10"
+                      >
+                        <Edit2 className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setDeletingTx(tx)}
+                        aria-label="Delete transaction"
+                        className="p-2 rounded-lg text-[#FF5D83] hover:bg-[#FF5D83]/10"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Desktop Table — preserved unchanged */}
+          <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="border-b border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0D1530]/80 text-slate-500 dark:text-[#9AA9C8]">
                 <tr>

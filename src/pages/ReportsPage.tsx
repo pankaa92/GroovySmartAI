@@ -186,7 +186,7 @@ export function ReportsPage() {
       </div>
 
       {/* Printable Report Canvas */}
-      <div className="gs-card rounded-2xl p-6 space-y-6 print:bg-white print:text-slate-900 print:border-slate-300 print:shadow-none">
+      <div className="gs-card rounded-2xl p-4 sm:p-6 space-y-6 print:bg-white print:text-slate-900 print:border-slate-300 print:shadow-none">
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 dark:border-white/10 pb-4">
           <div>
             <h3 className="font-display text-lg font-bold text-slate-900 dark:text-[#F5F7FF] print:text-slate-900 capitalize">
@@ -196,7 +196,7 @@ export function ReportsPage() {
               Account Holder: {profile?.displayName || 'User'} · Period: {bounds.startDate} to {bounds.endDate}
             </p>
           </div>
-          <div className="text-right text-xs">
+          <div className="text-left sm:text-right text-xs">
             <p className="text-slate-500 dark:text-[#9AA9C8] print:text-slate-600">Net Worth</p>
             <p className="font-mono text-base font-bold text-slate-900 dark:text-[#F5F7FF] print:text-slate-900 tabular-nums">
               {formatMoney(summary.netWorthMinor, currency, numFmt)}
@@ -204,7 +204,7 @@ export function ReportsPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+        <div className="grid grid-cols-1 min-[380px]:grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
           <div>
             <p className="text-slate-500 dark:text-[#9AA9C8] print:text-slate-600">Total Income</p>
             <p className="font-mono text-base font-bold text-emerald-600 dark:text-[#00D6B3] print:text-slate-900 tabular-nums mt-0.5">

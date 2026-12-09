@@ -112,12 +112,12 @@ export function SettingsPage() {
         </p>
       </div>
 
-      <form onSubmit={handleSave} className="gs-card rounded-2xl p-6 space-y-5">
+      <form onSubmit={handleSave} className="gs-card rounded-2xl p-4 sm:p-6 space-y-5">
         <div>
           <label className="block text-xs font-medium text-slate-600 dark:text-[#9AA9C8] mb-2">
             Theme Mode
           </label>
-          <div className="inline-flex rounded-xl bg-slate-100 dark:bg-[#0D1530] p-1 border border-slate-200 dark:border-white/10">
+          <div className="flex flex-wrap sm:inline-flex rounded-xl bg-slate-100 dark:bg-[#0D1530] p-1 border border-slate-200 dark:border-white/10">
             {(['light', 'dark', 'system'] as ThemePreference[]).map((opt) => (
               <button
                 key={opt}
@@ -208,7 +208,7 @@ export function SettingsPage() {
       </form>
 
       {/* Custom Categories */}
-      <div className="gs-card rounded-2xl p-6 space-y-4">
+      <div className="gs-card rounded-2xl p-4 sm:p-6 space-y-4">
         <h3 className="font-display text-base font-bold text-slate-900 dark:text-[#F5F7FF]">
           Transaction Categories ({categories.length})
         </h3>
@@ -220,7 +220,7 @@ export function SettingsPage() {
             value={newCatName}
             onChange={(e) => setNewCatName(e.target.value)}
             placeholder="New category name..."
-            className={`flex-1 min-w-[180px] ${fieldCls}`}
+            className={`w-full sm:w-auto sm:min-w-[180px] flex-1 ${fieldCls}`}
           />
           <select
             value={newCatKind}
@@ -242,7 +242,7 @@ export function SettingsPage() {
           </button>
         </form>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-2 text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 pt-2 text-xs">
           {categories.map((c) => (
             <div
               key={c.id}

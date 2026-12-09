@@ -424,7 +424,7 @@ export function MonthlyDashboardPage() {
                 if (e.target.value) setSelectedMonth(e.target.value);
               }}
               aria-label="Select month"
-              className="bg-transparent px-3 py-1.5 text-sm sm:text-xs font-semibold text-slate-900 dark:text-[#F5F7FF] focus:outline-none tabular-nums min-w-[160px] text-center"
+              className="bg-transparent px-2 sm:px-3 py-1.5 text-sm sm:text-xs font-semibold text-slate-900 dark:text-[#F5F7FF] focus:outline-none tabular-nums min-w-0 flex-1 sm:flex-initial sm:min-w-[160px] text-center"
             />
             <button
               type="button"
@@ -466,7 +466,7 @@ export function MonthlyDashboardPage() {
           return (
             <div
               key={card.id}
-              className={`rounded-2xl border p-5 gs-card-hover relative overflow-hidden ${card.cardSurface}`}
+              className={`min-w-0 rounded-2xl border p-4 sm:p-5 gs-card-hover relative overflow-hidden ${card.cardSurface}`}
             >
               <div className="flex items-start gap-3.5">
                 <div className={`h-11 w-11 rounded-xl flex items-center justify-center shrink-0 ${card.iconTile}`}>
@@ -502,7 +502,7 @@ export function MonthlyDashboardPage() {
       ) : (
         <>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-7 gs-card rounded-2xl p-5 sm:p-6">
+            <div className="lg:col-span-7 min-w-0 gs-card rounded-2xl p-4 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
                 <div className="flex items-center gap-2.5">
                   <div className="h-9 w-9 rounded-xl bg-[#19A7FF]/15 text-[#19A7FF] flex items-center justify-center">
@@ -556,7 +556,7 @@ export function MonthlyDashboardPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 gs-card rounded-2xl p-5 sm:p-6">
+            <div className="lg:col-span-5 min-w-0 gs-card rounded-2xl p-4 sm:p-6">
               <div className="flex items-center gap-2.5 mb-4">
                 <div className="h-9 w-9 rounded-xl bg-[#635BFF]/15 text-[#635BFF] dark:text-[#A78BFA] flex items-center justify-center">
                   <Landmark className="h-4 w-4" />
@@ -775,7 +775,7 @@ export function MonthlyDashboardPage() {
             </div>
           </div>
 
-          <div className="gs-card rounded-2xl p-5 sm:p-6">
+          <div className="min-w-0 gs-card rounded-2xl p-4 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
                 <h2 className="font-display text-base font-bold text-slate-900 dark:text-[#F5F7FF]">
@@ -808,61 +808,105 @@ export function MonthlyDashboardPage() {
                 No {txFilter} entries in {monthDetails.shortLabel}.
               </p>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs">
-                  <thead className="border-b border-slate-200 dark:border-white/10 text-slate-500 dark:text-[#9AA9C8]">
-                    <tr>
-                      <th className="py-2.5 pr-4 font-semibold">Date</th>
-                      <th className="py-2.5 pr-4 font-semibold">Title</th>
-                      <th className="py-2.5 pr-4 font-semibold">Category</th>
-                      <th className="py-2.5 pr-4 font-semibold">Account</th>
-                      <th className="py-2.5 text-right font-semibold">Amount</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-200/70 dark:divide-white/5">
-                    {filteredMonthTransactions.map((tx) => {
-                      const cat = catMap.get(tx.categoryId);
-                      const acc = accMap.get(tx.accountId);
-                      const isPlus = tx.type === 'income' || tx.type === 'refund';
-                      return (
-                        <tr
-                          key={tx.id}
-                          onClick={() => {
-                            setEditingTx(tx);
-                            setModalOpen(true);
-                          }}
-                          className="cursor-pointer hover:bg-slate-50 dark:hover:bg-white/[0.03] transition-colors"
-                        >
-                          <td className="py-3 pr-4 font-mono text-slate-500 dark:text-[#9AA9C8] whitespace-nowrap tabular-nums">
-                            {formatDateDisplay(tx.transactionDate, dateFmt)}
-                          </td>
-                          <td className="py-3 pr-4 font-semibold text-slate-900 dark:text-[#F5F7FF]">
+              <>
+                {/* Mobile Card List */}
+                <div className="md:hidden divide-y divide-slate-200/70 dark:divide-white/5">
+                  {filteredMonthTransactions.map((tx) => {
+                    const cat = catMap.get(tx.categoryId);
+                    const acc = accMap.get(tx.accountId);
+                    const isPlus = tx.type === 'income' || tx.type === 'refund';
+                    return (
+                      <button
+                        key={tx.id}
+                        type="button"
+                        onClick={() => {
+                          setEditingTx(tx);
+                          setModalOpen(true);
+                        }}
+                        className="w-full py-3 flex items-center justify-between gap-3 text-left"
+                      >
+                        <div className="min-w-0">
+                          <p className="text-sm font-semibold text-slate-900 dark:text-[#F5F7FF] truncate">
                             {tx.title}
-                          </td>
-                          <td className="py-3 pr-4 text-slate-600 dark:text-[#9AA9C8]">
-                            {cat?.name || tx.type}
-                          </td>
-                          <td className="py-3 pr-4 text-slate-600 dark:text-[#9AA9C8]">
-                            {acc?.name || 'Account'}
-                          </td>
-                          <td
-                            className={`py-3 text-right font-mono font-bold tabular-nums whitespace-nowrap ${
-                              tx.type === 'transfer'
-                                ? 'text-slate-600 dark:text-[#9AA9C8]'
-                                : isPlus
-                                  ? 'text-emerald-600 dark:text-[#00D6B3]'
-                                  : 'text-rose-600 dark:text-[#FF5D83]'
-                            }`}
+                          </p>
+                          <p className="text-[11px] text-slate-500 dark:text-[#9AA9C8] truncate">
+                            {formatDateDisplay(tx.transactionDate, dateFmt)} · {cat?.name || tx.type} · {acc?.name || 'Account'}
+                          </p>
+                        </div>
+                        <span
+                          className={`font-mono text-sm font-bold tabular-nums shrink-0 ${
+                            tx.type === 'transfer'
+                              ? 'text-slate-600 dark:text-[#9AA9C8]'
+                              : isPlus
+                                ? 'text-emerald-600 dark:text-[#00D6B3]'
+                                : 'text-rose-600 dark:text-[#FF5D83]'
+                          }`}
+                        >
+                          {tx.type === 'transfer' ? '⇄ ' : isPlus ? '+' : '-'}
+                          {formatMoney(tx.amountMinor, tx.currency, numFmt)}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Desktop Table — preserved unchanged */}
+                <div className="hidden md:block overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead className="border-b border-slate-200 dark:border-white/10 text-slate-500 dark:text-[#9AA9C8]">
+                      <tr>
+                        <th className="py-2.5 pr-4 font-semibold">Date</th>
+                        <th className="py-2.5 pr-4 font-semibold">Title</th>
+                        <th className="py-2.5 pr-4 font-semibold">Category</th>
+                        <th className="py-2.5 pr-4 font-semibold">Account</th>
+                        <th className="py-2.5 text-right font-semibold">Amount</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-200/70 dark:divide-white/5">
+                      {filteredMonthTransactions.map((tx) => {
+                        const cat = catMap.get(tx.categoryId);
+                        const acc = accMap.get(tx.accountId);
+                        const isPlus = tx.type === 'income' || tx.type === 'refund';
+                        return (
+                          <tr
+                            key={tx.id}
+                            onClick={() => {
+                              setEditingTx(tx);
+                              setModalOpen(true);
+                            }}
+                            className="cursor-pointer hover:bg-slate-50 dark:hover:bg-white/[0.03] transition-colors"
                           >
-                            {tx.type === 'transfer' ? '⇄ ' : isPlus ? '+' : '-'}
-                            {formatMoney(tx.amountMinor, tx.currency, numFmt)}
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
+                            <td className="py-3 pr-4 font-mono text-slate-500 dark:text-[#9AA9C8] whitespace-nowrap tabular-nums">
+                              {formatDateDisplay(tx.transactionDate, dateFmt)}
+                            </td>
+                            <td className="py-3 pr-4 font-semibold text-slate-900 dark:text-[#F5F7FF]">
+                              {tx.title}
+                            </td>
+                            <td className="py-3 pr-4 text-slate-600 dark:text-[#9AA9C8]">
+                              {cat?.name || tx.type}
+                            </td>
+                            <td className="py-3 pr-4 text-slate-600 dark:text-[#9AA9C8]">
+                              {acc?.name || 'Account'}
+                            </td>
+                            <td
+                              className={`py-3 text-right font-mono font-bold tabular-nums whitespace-nowrap ${
+                                tx.type === 'transfer'
+                                  ? 'text-slate-600 dark:text-[#9AA9C8]'
+                                  : isPlus
+                                    ? 'text-emerald-600 dark:text-[#00D6B3]'
+                                    : 'text-rose-600 dark:text-[#FF5D83]'
+                              }`}
+                            >
+                              {tx.type === 'transfer' ? '⇄ ' : isPlus ? '+' : '-'}
+                              {formatMoney(tx.amountMinor, tx.currency, numFmt)}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </>
             )}
           </div>
         </>

@@ -78,7 +78,7 @@ export function OnboardingPage() {
   };
 
   return (
-    <div className="relative min-h-screen gs-ambient-canvas px-4 py-12 flex items-center justify-center overflow-hidden">
+    <div className="relative min-h-screen gs-ambient-canvas px-3 sm:px-4 py-8 sm:py-12 flex items-center justify-center overflow-hidden">
       <div
         aria-hidden
         className="pointer-events-none absolute -top-24 right-10 h-80 w-80 rounded-full bg-[#19A7FF]/15 blur-3xl gs-float-orb"
@@ -88,7 +88,7 @@ export function OnboardingPage() {
         className="pointer-events-none absolute -bottom-24 left-10 h-80 w-80 rounded-full bg-[#00D6B3]/12 blur-3xl gs-float-orb"
       />
 
-      <div className="relative w-full max-w-xl gs-card rounded-2xl p-7 sm:p-8">
+      <div className="relative w-full max-w-xl gs-card rounded-2xl p-5 sm:p-8">
         <BrandMark />
         <h1 className="mt-6 font-display text-2xl font-bold text-slate-900 dark:text-[#F5F7FF]">
           Set up your private ledger

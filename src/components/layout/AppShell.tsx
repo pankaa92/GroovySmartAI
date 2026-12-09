@@ -342,18 +342,18 @@ export function AppShell({ children }: { children: ReactNode }) {
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Bar */}
-        <header className="no-print sticky top-0 z-30 h-16 border-b border-slate-200 dark:border-white/[0.07] bg-white/90 dark:bg-[#080D24]/80 backdrop-blur-xl px-4 lg:px-8 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
+        <header className="no-print sticky top-0 z-30 h-16 border-b border-slate-200 dark:border-white/[0.07] bg-white/90 dark:bg-[#080D24]/80 backdrop-blur-xl px-3 sm:px-4 lg:px-8 flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open navigation menu"
-              className="lg:hidden rounded-lg p-2 text-slate-600 dark:text-[#9AA9C8] hover:bg-slate-100 dark:hover:bg-white/[0.06] min-h-[44px] min-w-[44px] flex items-center justify-center"
+              className="lg:hidden rounded-lg p-2 text-slate-600 dark:text-[#9AA9C8] hover:bg-slate-100 dark:hover:bg-white/[0.06] min-h-[44px] min-w-[44px] flex items-center justify-center shrink-0"
             >
               <Menu className="h-5 w-5" />
             </button>
             <div className="min-w-0 lg:hidden">
-              <h1 className="font-display text-base font-bold text-slate-900 dark:text-[#F5F7FF] truncate">
+              <h1 className="font-display text-sm sm:text-base font-bold text-slate-900 dark:text-[#F5F7FF] truncate">
                 {currentNav?.label || 'GroovySmart AI'}
               </h1>
             </div>
@@ -377,7 +377,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             </div>
           </form>
 
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <PWAInstallButton variant="header" />
             <button
               type="button"
@@ -404,7 +404,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               </button>
 
               {notifOpen && (
-                <div className="absolute right-0 mt-2 w-80 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#151D3D] shadow-2xl p-4 z-50">
+                <div className="fixed inset-x-3 top-18 sm:inset-x-auto sm:top-auto sm:absolute sm:right-0 sm:mt-2 sm:w-80 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#151D3D] shadow-2xl p-4 z-50">
                   <div className="flex items-center justify-between mb-3">
                     <span className="font-display text-sm font-bold">In-App Reminders</span>
                     <button
@@ -462,7 +462,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Link
               to="/app/profile"
               aria-label="Profile"
-              className="flex items-center gap-2.5 rounded-xl border border-slate-200 dark:border-white/[0.09] bg-white dark:bg-[#151D3D]/80 pl-1.5 pr-3 py-1 hover:border-[#19A7FF]/50 transition-colors shrink-0"
+              className="flex items-center gap-2.5 rounded-xl border border-slate-200 dark:border-white/[0.09] bg-white dark:bg-[#151D3D]/80 p-1 sm:pl-1.5 sm:pr-3 sm:py-1 hover:border-[#19A7FF]/50 transition-colors shrink-0"
             >
               <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#19A7FF] to-[#635BFF] text-[11px] font-bold text-white">
                 {initials}
@@ -500,7 +500,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         )}
 
-        <main className="flex-1 px-4 lg:px-8 py-6 pb-24 lg:pb-10 max-w-[1440px] w-full mx-auto">
+        <main className="flex-1 px-3 sm:px-4 lg:px-8 py-4 sm:py-6 pb-24 lg:pb-10 max-w-[1440px] w-full mx-auto min-w-0">
           {children}
         </main>
       </div>

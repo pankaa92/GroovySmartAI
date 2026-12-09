@@ -6,14 +6,14 @@ export function BrandMark({
   showTagline?: boolean;
 }) {
   return (
-    <span className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0">
+    <span className="inline-flex items-center gap-2 sm:gap-2.5 whitespace-nowrap shrink-0">
       <svg
         width="32"
         height="32"
         viewBox="0 0 32 32"
         fill="none"
         aria-hidden="true"
-        className="shrink-0 drop-shadow-[0_0_12px_rgba(0,214,179,0.28)]"
+        className="h-7 w-7 sm:h-8 sm:w-8 shrink-0 drop-shadow-[0_0_12px_rgba(0,214,179,0.28)]"
       >
         <defs>
           <linearGradient id="gsLogoBg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
@@ -51,7 +51,7 @@ export function BrandMark({
       </svg>
       <span className="flex flex-col leading-none">
         <span
-          className={`font-display text-lg font-extrabold tracking-tight ${
+          className={`font-display text-base sm:text-lg font-extrabold tracking-tight ${
             light ? 'text-[#F5F7FF]' : 'text-slate-900 dark:text-[#F5F7FF]'
           }`}
         >

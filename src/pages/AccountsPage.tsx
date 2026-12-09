@@ -274,7 +274,7 @@ export function AccountsPage() {
               return (
                 <div
                   key={acc.id}
-                  className="gs-card gs-card-hover rounded-2xl p-5 flex flex-col justify-between"
+                  className="gs-card gs-card-hover rounded-2xl p-4 sm:p-5 flex flex-col justify-between min-w-0"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3">
@@ -368,10 +368,10 @@ export function AccountsPage() {
                 {archivedAccounts.map((acc) => (
                   <div
                     key={acc.id}
-                    className="gs-card rounded-xl p-4 flex items-center justify-between opacity-80"
+                    className="gs-card rounded-xl p-4 flex items-center justify-between gap-3 opacity-80 min-w-0"
                   >
-                    <div>
-                      <p className="text-sm font-semibold text-slate-900 dark:text-[#F5F7FF]">{acc.name}</p>
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-slate-900 dark:text-[#F5F7FF] truncate">{acc.name}</p>
                       <p className="text-xs font-mono tabular-nums text-slate-500 dark:text-[#9AA9C8]">
                         {formatMoney(acc.currentBalanceMinor, acc.currency, numFmt)}
                       </p>

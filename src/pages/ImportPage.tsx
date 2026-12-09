@@ -209,7 +209,7 @@ export function ImportPage() {
       </div>
 
       {/* Step Indicator */}
-      <div className="gs-card rounded-2xl p-6">
+      <div className="gs-card rounded-2xl p-4 sm:p-6 min-w-0">
         <div className="flex flex-wrap items-center gap-3 text-xs font-semibold mb-6 pb-4 border-b border-slate-200/70 dark:border-white/10">
           {[
             { id: 'upload', label: '1. Upload CSV / Excel' },
@@ -256,14 +256,14 @@ export function ImportPage() {
 
         {step === 'map' && (
           <div className="space-y-5">
-            <div className="flex items-center justify-between">
-              <p className="text-sm font-semibold text-slate-900 dark:text-[#F5F7FF]">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-sm font-semibold text-slate-900 dark:text-[#F5F7FF] break-all">
                 File: {fileName} ({rawRows.length} rows detected)
               </p>
               <button
                 type="button"
                 onClick={() => setStep('upload')}
-                className="text-xs text-[#19A7FF] hover:text-[#00D6B3]"
+                className="text-xs text-[#19A7FF] hover:text-[#00D6B3] shrink-0"
               >
                 Choose another file
               </button>
@@ -368,7 +368,7 @@ export function ImportPage() {
             </div>
 
             <div className="max-h-96 overflow-auto rounded-xl border border-slate-200 dark:border-white/10">
-              <table className="w-full text-left text-xs">
+              <table className="w-full min-w-[560px] text-left text-xs">
                 <thead className="bg-slate-50 dark:bg-[#0D1530] border-b border-slate-200 dark:border-white/10 text-slate-500 dark:text-[#9AA9C8] sticky top-0">
                   <tr>
                     <th className="p-3">Import</th>
@@ -486,7 +486,7 @@ export function ImportPage() {
       </div>
 
       {importBatches.length > 0 && (
-        <div className="gs-card rounded-2xl p-5">
+        <div className="gs-card rounded-2xl p-4 sm:p-5 min-w-0">
           <h3 className="font-display text-sm font-bold text-slate-900 dark:text-[#F5F7FF] mb-3">
             Recent Import Batches
           </h3>

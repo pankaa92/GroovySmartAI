@@ -203,18 +203,18 @@ export function GoalsPage() {
             return (
               <div
                 key={goal.id}
-                className="gs-card gs-card-hover rounded-2xl p-5 space-y-4 bg-gradient-to-br from-emerald-50/50 via-white to-white dark:from-[#0C2B3B]/80 dark:via-[#151D3D]/95 dark:to-[#12193A]/95 border-emerald-200/70 dark:border-[#00D6B3]/20"
+                className="gs-card gs-card-hover rounded-2xl p-4 sm:p-5 space-y-4 bg-gradient-to-br from-emerald-50/50 via-white to-white dark:from-[#0C2B3B]/80 dark:via-[#151D3D]/95 dark:to-[#12193A]/95 border-emerald-200/70 dark:border-[#00D6B3]/20 min-w-0"
               >
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <h3 className="font-display text-base font-bold text-slate-900 dark:text-[#F5F7FF]">
+                <div className="flex flex-wrap sm:flex-nowrap items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <h3 className="font-display text-base font-bold text-slate-900 dark:text-[#F5F7FF] break-words">
                       {goal.name}
                     </h3>
                     <p className="text-xs text-slate-500 dark:text-[#9AA9C8]">
                       Target Date: {formatDateDisplay(goal.targetDate, dateFmt)}
                     </p>
                   </div>
-                  <div className="flex items-center gap-1">
+                  <div className="flex items-center gap-1 shrink-0">
                     <button
                       type="button"
                       onClick={() => {
