@@ -44,7 +44,7 @@ export function Modal({
       aria-labelledby="modal-title"
     >
       <div
-        className={`w-full ${widthCls} rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#151D3D] shadow-2xl my-auto max-h-[92vh] sm:max-h-[90vh] flex flex-col text-slate-900 dark:text-[#F5F7FF]`}
+        className={`w-full ${widthCls} rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#151D3D] shadow-2xl my-auto max-h-[calc(100dvh-1.5rem)] sm:max-h-[90vh] flex flex-col text-slate-900 dark:text-[#F5F7FF]`}
       >
         <div className="flex items-start justify-between gap-3 sm:gap-4 border-b border-slate-200 dark:border-white/[0.08] px-4 sm:px-6 py-3.5 sm:py-4 shrink-0">
           <div className="min-w-0">

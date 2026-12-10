@@ -703,7 +703,7 @@ export function DashboardPage() {
       {/* Middle Panels: Financial Insights, Upcoming Bills, Savings Goals */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Financial Insights */}
-        <div className="gs-card rounded-2xl p-5 flex flex-col justify-between">
+        <div className="min-w-0 gs-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-4">
               <span className="inline-flex items-center gap-2 font-display text-base font-bold text-slate-900 dark:text-[#F5F7FF]">
@@ -748,7 +748,7 @@ export function DashboardPage() {
         </div>
 
         {/* Upcoming Bills */}
-        <div className="gs-card rounded-2xl p-5">
+        <div className="min-w-0 gs-card rounded-2xl p-4 sm:p-5">
           <div className="flex items-center justify-between mb-4">
             <span className="inline-flex items-center gap-2 font-display text-base font-bold text-slate-900 dark:text-[#F5F7FF]">
               <CalendarClock className="h-4 w-4 text-[#19A7FF]" />
@@ -795,7 +795,7 @@ export function DashboardPage() {
         </div>
 
         {/* Savings Goals (Mint Green identity) */}
-        <div className="gs-card rounded-2xl p-5 bg-gradient-to-br from-emerald-50/70 via-white to-white dark:from-[#0C2B3B]/80 dark:via-[#151D3D]/90 dark:to-[#12193A]/95">
+        <div className="min-w-0 gs-card rounded-2xl p-4 sm:p-5 bg-gradient-to-br from-emerald-50/70 via-white to-white dark:from-[#0C2B3B]/80 dark:via-[#151D3D]/90 dark:to-[#12193A]/95">
           <div className="flex items-center justify-between mb-4">
             <span className="inline-flex items-center gap-2 font-display text-base font-bold text-slate-900 dark:text-[#F5F7FF]">
               <Target className="h-4 w-4 text-[#00D6B3]" />
@@ -899,8 +899,8 @@ export function DashboardPage() {
           )}
         </div>
 
-        <div className="lg:col-span-5 space-y-6">
-          <div className="gs-card rounded-2xl p-5">
+        <div className="lg:col-span-5 min-w-0 space-y-6">
+          <div className="min-w-0 gs-card rounded-2xl p-4 sm:p-5">
             <div className="flex items-center justify-between mb-4">
               <span className="inline-flex items-center gap-2 font-display text-sm font-bold text-slate-900 dark:text-[#F5F7FF]">
                 <PiggyBank className="h-4 w-4 text-[#19A7FF]" /> Active Budgets
@@ -949,7 +949,7 @@ export function DashboardPage() {
             )}
           </div>
 
-          <div className="gs-card rounded-2xl p-5">
+          <div className="min-w-0 gs-card rounded-2xl p-4 sm:p-5">
             <div className="flex items-center gap-2 mb-3">
               <TrendingUp className="h-4 w-4 text-[#00D6B3]" />
               <h2 className="font-display text-sm font-bold text-slate-900 dark:text-[#F5F7FF]">

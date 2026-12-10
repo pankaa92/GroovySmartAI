@@ -378,7 +378,9 @@ export function AppShell({ children }: { children: ReactNode }) {
           </form>
 
           <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-            <PWAInstallButton variant="header" />
+            <div className="lg:hidden">
+              <PWAInstallButton variant="header" />
+            </div>
             <button
               type="button"
               onClick={() => setAddTxOpen(true)}
@@ -508,7 +510,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       {/* Mobile Bottom Navigation */}
       <nav
         aria-label="Mobile Bottom Navigation"
-        className="no-print lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-200 dark:border-white/[0.08] bg-white/95 dark:bg-[#0D1530]/95 backdrop-blur-xl h-16 px-2 grid grid-cols-5 items-center"
+        className="no-print lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-200 dark:border-white/[0.08] bg-white/95 dark:bg-[#0D1530]/95 backdrop-blur-xl min-h-16 py-1 pb-[max(0.25rem,env(safe-area-inset-bottom))] px-2 grid grid-cols-5 items-center"
       >
         <NavLink
           to="/app/dashboard"

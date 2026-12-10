@@ -628,7 +628,7 @@ export function MonthlyDashboardPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div className="gs-card rounded-2xl p-5">
+            <div className="min-w-0 gs-card rounded-2xl p-4 sm:p-5">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="font-display text-base font-bold text-slate-900 dark:text-[#F5F7FF]">
                   Month-over-Month
@@ -677,7 +677,7 @@ export function MonthlyDashboardPage() {
               </div>
             </div>
 
-            <div className="gs-card rounded-2xl p-5">
+            <div className="min-w-0 gs-card rounded-2xl p-4 sm:p-5">
               <div className="flex items-center justify-between mb-4">
                 <span className="inline-flex items-center gap-2 font-display text-base font-bold text-slate-900 dark:text-[#F5F7FF]">
                   <PiggyBank className="h-4 w-4 text-[#19A7FF]" />
@@ -735,7 +735,7 @@ export function MonthlyDashboardPage() {
               )}
             </div>
 
-            <div className="gs-card rounded-2xl p-5">
+            <div className="min-w-0 gs-card rounded-2xl p-4 sm:p-5">
               <div className="flex items-center justify-between mb-4">
                 <span className="inline-flex items-center gap-2 font-display text-base font-bold text-slate-900 dark:text-[#F5F7FF]">
                   <CalendarClock className="h-4 w-4 text-[#00D6B3]" />

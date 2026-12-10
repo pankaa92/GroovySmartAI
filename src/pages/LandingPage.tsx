@@ -64,11 +64,12 @@ const FAQS = [
 ];
 
 export function LandingPage() {
-  const { user, enterDemoMode } = useAuth();
+  const { user, authReady, isDemoMode, enterDemoMode } = useAuth();
   const { resolvedTheme, setTheme } = useTheme();
   const navigate = useNavigate();
   const [previewTab, setPreviewTab] = useState<'dashboard' | 'budgets' | 'analytics'>('dashboard');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const isLoggedIn = Boolean(user || isDemoMode);
 
   const handleTryDemo = () => {
     enterDemoMode();
@@ -109,24 +110,28 @@ export function LandingPage() {
           {/* Mobile Header Actions: Install + Login (before login) or Install + Dashboard (after login) */}
           <div className="flex md:hidden items-center gap-2 shrink-0">
             <PWAInstallButton variant="header-mobile" />
-            <Link
-              to={user ? '/app/dashboard' : '/login'}
-              className="rounded-xl bg-gradient-to-r from-[#00D6B3] to-[#19A7FF] px-3 py-1.5 text-xs font-semibold text-[#080D24] shadow-[0_0_16px_rgba(0,214,179,0.28)] hover:opacity-95 transition-opacity whitespace-nowrap shrink-0 min-h-[36px] inline-flex items-center"
-            >
-              {user ? 'Dashboard' : 'Login'}
-            </Link>
+            {(authReady || isLoggedIn) && (
+              <Link
+                to={isLoggedIn ? '/app/dashboard' : '/login'}
+                className="rounded-xl bg-gradient-to-r from-[#00D6B3] to-[#19A7FF] px-3 py-1.5 text-xs font-semibold text-[#080D24] shadow-[0_0_16px_rgba(0,214,179,0.28)] hover:opacity-95 transition-opacity whitespace-nowrap shrink-0 min-h-[36px] inline-flex items-center"
+              >
+                {isLoggedIn ? 'Dashboard' : 'Login'}
+              </Link>
+            )}
           </div>
 
           {/* Desktop Header Actions — preserved unchanged */}
           <div className="hidden md:flex items-center gap-4 shrink-0">
+            {(authReady || isLoggedIn) && (
+              <Link
+                to={isLoggedIn ? '/app/dashboard' : '/login'}
+                className="text-sm font-medium text-slate-700 dark:text-[#9AA9C8] hover:text-blue-600 dark:hover:text-[#00D6B3] transition-colors whitespace-nowrap shrink-0"
+              >
+                {isLoggedIn ? 'Open Dashboard' : 'Login'}
+              </Link>
+            )}
             <Link
-              to={user ? '/app/dashboard' : '/login'}
-              className="text-sm font-medium text-slate-700 dark:text-[#9AA9C8] hover:text-blue-600 dark:hover:text-[#00D6B3] transition-colors whitespace-nowrap shrink-0"
-            >
-              {user ? 'Open Dashboard' : 'Login'}
-            </Link>
-            <Link
-              to={user ? '/app/dashboard' : '/register'}
+              to={isLoggedIn ? '/app/dashboard' : '/register'}
               className="rounded-xl bg-gradient-to-r from-[#00D6B3] to-[#19A7FF] px-4 py-2 text-xs font-semibold text-[#080D24] shadow-[0_0_20px_rgba(0,214,179,0.28)] hover:opacity-95 transition-opacity whitespace-nowrap shrink-0"
             >
               Get Started
@@ -157,18 +162,20 @@ export function LandingPage() {
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
-                to={user ? '/app/dashboard' : '/register'}
+                to={isLoggedIn ? '/app/dashboard' : '/register'}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00D6B3] to-[#19A7FF] px-5 sm:px-6 py-3 text-sm font-bold text-[#080D24] shadow-[0_0_28px_rgba(0,214,179,0.32)] hover:opacity-95 transition-opacity"
               >
-                <span>{user ? 'Open Dashboard' : 'Get Started Free'}</span>
+                <span>{isLoggedIn ? 'Open Dashboard' : 'Get Started Free'}</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
-              <Link
-                to="/login"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-[#151D3D]/80 px-5 py-3 text-sm font-semibold text-slate-800 dark:text-[#F5F7FF] hover:border-[#19A7FF]/50 transition-colors"
-              >
-                Login
-              </Link>
+              {authReady && !isLoggedIn && (
+                <Link
+                  to="/login"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-[#151D3D]/80 px-5 py-3 text-sm font-semibold text-slate-800 dark:text-[#F5F7FF] hover:border-[#19A7FF]/50 transition-colors"
+                >
+                  Login
+                </Link>
+              )}
               <button
                 type="button"
                 onClick={handleTryDemo}
@@ -176,7 +183,9 @@ export function LandingPage() {
               >
                 Explore Interactive Demo
               </button>
-              <PWAInstallButton variant="hero" />
+              <div className="md:hidden">
+                <PWAInstallButton variant="hero" />
+              </div>
             </div>
 
             <div className="mt-9 pt-6 border-t border-slate-200 dark:border-white/[0.08] grid grid-cols-1 min-[400px]:grid-cols-3 gap-4 sm:gap-6 max-w-lg">
@@ -581,12 +590,22 @@ export function LandingPage() {
             >
               Switch to {resolvedTheme === 'dark' ? 'Light' : 'Dark'} Mode
             </button>
-            <Link to="/login" className="hover:text-slate-900 dark:hover:text-[#F5F7FF]">
-              Login
-            </Link>
-            <Link to="/register" className="hover:text-slate-900 dark:hover:text-[#00D6B3]">
-              Create Account
-            </Link>
+            {isLoggedIn ? (
+              <Link to="/app/dashboard" className="hover:text-slate-900 dark:hover:text-[#00D6B3]">
+                Open Dashboard
+              </Link>
+            ) : (
+              authReady && (
+                <>
+                  <Link to="/login" className="hover:text-slate-900 dark:hover:text-[#F5F7FF]">
+                    Login
+                  </Link>
+                  <Link to="/register" className="hover:text-slate-900 dark:hover:text-[#00D6B3]">
+                    Create Account
+                  </Link>
+                </>
+              )
+            )}
           </div>
         </div>
       </footer>

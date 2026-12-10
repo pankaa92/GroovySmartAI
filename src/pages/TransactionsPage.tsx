@@ -24,7 +24,7 @@ import { deleteTransactionAtomic, getAccountBalanceDeltas } from '../services/fi
 import type { Transaction } from '../types/finance';
 
 const filterCtrlCls =
-  'rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0D1530] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F7FF] focus:outline-none focus:ring-2 focus:ring-[#19A7FF]/40';
+  'w-full min-w-0 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0D1530] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F7FF] focus:outline-none focus:ring-2 focus:ring-[#19A7FF]/40';
 
 export function TransactionsPage() {
   const [searchParams] = useSearchParams();
