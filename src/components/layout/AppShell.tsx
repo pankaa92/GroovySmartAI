@@ -9,6 +9,7 @@ import {
   CalendarDays,
   ChevronLeft,
   ChevronRight,
+  Compass,
   CreditCard,
   FileSpreadsheet,
   FileUp,
@@ -62,6 +63,7 @@ const NAV_ITEMS: NavItem[] = [
   { to: '/app/profile', label: 'Profile', icon: User, group: 'account' },
   { to: '/app/settings', label: 'Settings', icon: Settings, group: 'account' },
   { to: '/app/security', label: 'Security & Privacy', icon: ShieldCheck, group: 'account' },
+  { to: '/', label: 'Explore App', icon: Compass, group: 'account' },
 ];
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -147,7 +149,9 @@ export function AppShell({ children }: { children: ReactNode }) {
     return { goal, pct };
   }, [savingsGoals]);
 
-  const currentNav = NAV_ITEMS.find((n) => location.pathname.startsWith(n.to));
+  const currentNav = NAV_ITEMS.find((n) =>
+    n.to === '/' ? location.pathname === '/' : location.pathname.startsWith(n.to)
+  );
   const displayName = profile?.displayName || user?.displayName || user?.email?.split('@')[0] || 'User';
 
   const initials = useMemo(() => {
@@ -182,6 +186,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <NavLink
         key={item.to}
         to={item.to}
+        end={item.to === '/'}
         onClick={onClick}
         title={collapsed ? item.label : undefined}
         className={({ isActive }) => {
